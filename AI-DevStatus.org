@@ -170,6 +170,11 @@ set, nvm's install.sh installs into =$XDG_CONFIG_HOME/nvm=; =bin/nvm-sbom.pcs= a
 without =nvm.sh=, installs the LTS, sets =nvm alias default lts/*= and prints the node in use. Tested on
 a container: Node v26.13.1 installed and made default; a re-run changes nothing.
 
+* Records Outside This Repo's Import Chain
+  - <2026-12-25> =bin/bsipProvision.sh= runs =platformBxo.cs -i conveyUpdate= (bisos.platform) after
+    =platformBase update=, guarded until a release carries it. Recorded in modelAndTerminology, TODO 2.2:
+    /bisos/git/bxRepos/blee-binders/bisos-core/modelAndTerminology/AI-WorkPlan.org
+
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
 # End:

@@ -151,6 +151,13 @@ _EOF_
 
     lpDo sudo -u bisos env PATH=$PATH:/bisos/venv/py3/bisos3/bin platformBasesUpdate.cs --bpoId="/bisos/git/bxRepos/bxObjects/bro_rawBisos/bro_rawBisosPlatform"  -i platformBase update
     lpDo sudo -u bisos env PATH=$PATH:/bisos/venv/py3/bisos3/bin sitesManage.cs -i siteBase --bpoId="/bisos/git/bxRepos/bxObjects/bro_rawBisos/bro_rawBisosSite"  update
+    # Generic-Public: what is detected here (enclosure, distro, container profile) into /bisos/platform/var/sysCharConveyInfo.
+    # Guarded until a bisos.platform release that carries platformBxo.cs is on PyPI.
+    if [ -x /bisos/venv/py3/bisos3/bin/platformBxo.cs ] ; then
+        lpDo sudo -u bisos env PATH=$PATH:/bisos/venv/py3/bisos3/bin platformBxo.cs -i conveyUpdate
+    else
+        ANT_raw "platformBxo.cs missing (bisos.platform predates it) -- sysCharConveyInfo not written"
+    fi
 
     lpDo sudo -u bisos env PATH=$PATH:/bisos/venv/py3/bisos3/bin ${bisosBinBase}/pyVenv-asc-sbom.pcs -i sbom_fullUpdate
     lpDo sudo -u bisos env PATH=$PATH:/bisos/venv/py3/bisos3/bin ${bisosBinBase}/rawBisos-sbom.pcs -i sbom_fullUpdate
