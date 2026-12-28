@@ -142,6 +142,9 @@ Recorded in bxGenesis/start's AI-WorkPlan.org, 2.1 and 2.2 (the bisos-genesis ac
   =bxRepos-gitist.pcs= also clones =mb-ephemera/base= and =rePublication/base=;
   =bin/bxGenesis_gitGroup.spcs= links the bxGenesis gitGroup's plant (=bxGenesis/base/py3/bin/=), beside
   the bisos-pip and blee ones.
+- 2026-12-28 (from a bisos-pip/av session, bisos-pip/netbox AI-WorkPlan.org 2.7):
+  =bxRepos-gitist.pcs= also clones =bisos-pip/netbox= (NetBox, the CMDB's projection), as for
+  bisos-pip/av.
 
 * The 261124-1 VM run: two fixes (2026-11-25)
 

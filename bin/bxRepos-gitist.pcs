@@ -67,6 +67,7 @@ reposList = [
     "bisos-pip/pypiserver",                  # done
     "bisos-pip/vscodeClaude",                # done
     "bisos-pip/av",
+    "bisos-pip/netbox",                      # NetBox, the CMDB's projection (bisos-pip/cmdb Stage 4)
     "bisos-web/astro-starter-bystar",
     "bisos-web/revealAudioSpanSlides",       # the Reveal audio-span plugin; revealJs-sbom.pcs links to it
     "blee-binders/evolution",
