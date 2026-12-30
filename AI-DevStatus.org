@@ -173,6 +173,21 @@ set, nvm's install.sh installs into =$XDG_CONFIG_HOME/nvm=; =bin/nvm-sbom.pcs= a
 without =nvm.sh=, installs the LTS, sets =nvm alias default lts/*= and prints the node in use. Tested on
 a container: Node v26.13.1 installed and made default; a re-run changes nothing.
 
+* pipx Held Below 1.20 (2026-12-30)
+
+From a bisos-pip/av session. A rawBisosCbm run on a fresh deb13 container (2026-12-29) got pipx 1.22.0 in
+bisos3. pipx 1.20 and later reject a =PIPX_HOME= that other accounts can change ("pipx rejected the write
+permissions ... Remove group and other write access"), with no setting to allow it, and =/bisos/pipx= is
+shared on purpose (group bisos, 2775). So every =pipxInstalls= of =lcaPythonCommonBinsPrep.sh= failed
+(twine, pipreqs, johnnydep, ...; reported as =mmaCompAuto_update ... customInstallScript [ErrCode]= 1=),
+and later the pypiserver and devpi usage sboms, run as bystar, could not open the lock files bisos had left
+in =/bisos/pipx/venvs/= (=PermissionError: .twine.lock=).
+- =bin/lcaPythonCommonBinsPrep.sh=: =itemPy3Bisos3PipOrderedList= installs ="pipx<1.20"= (resolves to 1.19.4;
+  the check came in 1.20.0, found in the released sources) in place of ="pipx"=.
+- Not tested on a platform: this dev host has 1.18.12, which the pin keeps. A platform that already has
+  1.22 needs pipx reinstalled below 1.20, and its lock files in =/bisos/pipx/venvs/= made group-writable.
+- Open: the real fix is a shared pipx home that pipx accepts (e.g. one installing account), not the hold.
+
 * Records Outside This Repo's Import Chain
   - <2026-12-25> =bin/bsipProvision.sh= runs =platformBxo.cs -i conveyUpdate= (bisos.platform) after
     =platformBase update=, guarded until a release carries it. Recorded in modelAndTerminology, TODO 2.2:

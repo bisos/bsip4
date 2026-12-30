@@ -79,8 +79,12 @@ _EOF_
     itemOptionalOrderedList=()
     itemLaterOrderedList=()
 
+    # pipx<1.20: pipx 1.20 and later reject a PIPX_HOME that other accounts can change ("pipx rejected
+    # the write permissions"), and /bisos/pipx is shared on purpose (group bisos, 2775). With 1.22 every
+    # pipxInstalls below failed on a fresh deb13 platform (2026-12-29), and bystar could not open the
+    # lock files bisos left. Held back until the shared pipx home is redesigned.
     itemPy3Bisos3PipOrderedList=(
-        "pipx"
+        "pipx<1.20"
         "bisos.gcipher"       #
         "yolk3k"               # Did not work with pipx
         # "twine"                #
