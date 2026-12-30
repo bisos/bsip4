@@ -188,6 +188,14 @@ in =/bisos/pipx/venvs/= (=PermissionError: .twine.lock=).
   1.22 needs pipx reinstalled below 1.20, and its lock files in =/bisos/pipx/venvs/= made group-writable.
 - Open: the real fix is a shared pipx home that pipx accepts (e.g. one installing account), not the hold.
 
+* =lcaVagrantBinsPrep.sh= Obsoleted (2026-12-30)
+
+From a bisos-pip/av session (Mohsen): =bin/lcaVagrantBinsPrep.sh= is replaced by =vagrantBaseBoxes-sbom.pcs=
+of bisos.vagrantBaseBoxes (its AI-WorkPlan.org 2.1), which absorbs it for a Debian 13 box: vagrant and
+vagrant-libvirt from Debian (no plugin install, no hold), packer from HashiCorp's apt repository. The script
+says so in a header comment, its =-i describe= and its examples menu; it is kept for reference only. Its
+keyring row in the apt-key table above is history.
+
 * Records Outside This Repo's Import Chain
   - <2026-12-25> =bin/bsipProvision.sh= runs =platformBxo.cs -i conveyUpdate= (bisos.platform) after
     =platformBase update=, guarded until a release carries it. Recorded in modelAndTerminology, TODO 2.2:

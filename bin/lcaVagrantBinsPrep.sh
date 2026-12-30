@@ -24,8 +24,15 @@ fi
 
 # {{{ NOTES/Status:
 
-function vis_describe {  cat  << _EOF_
+# OBSOLETED (2026-12-30) by vagrantBaseBoxes-sbom.pcs of bisos.vagrantBaseBoxes (its AI-WorkPlan.org 2.1),
+# which absorbs it for a Debian 13 box: vagrant and vagrant-libvirt from Debian (no vagrant plugin
+# install, no hold), packer from HashiCorp's apt repository. Materialized by the CBM leaf
+# platform/virt/induct/kvmImages (kvmImages-cbs.pcs). Kept for reference only; do not run.
 
+function vis_describe {  cat  << _EOF_
+OBSOLETED (2026-12-30) -- Use vagrantBaseBoxes-sbom.pcs (bisos.vagrantBaseBoxes) instead.
+It purged and held Debian's vagrant-libvirt and installed the vagrant plugin; on Debian 13
+Debian's package is used, and packer comes from HashiCorp's apt repository.
 _EOF_
 }
 
@@ -55,6 +62,7 @@ _CommentEnd_
 
 function examplesHookPost {
   cat  << _EOF_
+----- OBSOLETED (2026-12-30) -- Use: vagrantBaseBoxes-sbom.pcs -i sbom_fullUpdate -------
 ----- ADDITIONS -------
 ${G_myName} -i moduleDescription
 ${G_myName} ${extraInfo} -i repositoryAdd
